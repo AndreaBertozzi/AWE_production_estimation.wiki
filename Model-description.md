@@ -17,7 +17,7 @@ This section describes the core assumptions underlying the quasi steady model.
 
 ### 3. Aerodynamics
 
-- Kite aerodynamic properties are constant within each operational phase, and described by constant $C_L$ and $C_D$. 
+- Kite aerodynamic properties are constant within each operational phase, and described by constant $C_L$ and $C_D$ for each phase. 
 
 ### 4. Atmospheric conditions
 
