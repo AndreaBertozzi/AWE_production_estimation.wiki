@@ -1,8 +1,30 @@
 The following sections describe the main aspects of the quasi steady model implemented in this software, in terms of underlying hypothesis, environmental modeling, kite, kite control unit (KCU), and ground station representation, and pumping cycle parameters. 
 
-## Model hypothesis
-This class of models is built upon several hypothesis [1]. Firstly, the study is limited to kites with relatively large surface-to-mass ratio. For such kites the timescale of dynamic processes is generally very short compared to the timescales of typical flight manoeuvres or complete pumping cycles. As consequence the flight operation is dominated by the balance of aerodynamic, tether and gravitational forces and can be approximated as a transition through quasi-steady flight states. The analysis is further limited to typical tether lengths during pumping operation which are much larger than the geometrical dimensions of the kite. At very short tether length, as occurring during launching and landing, inertial forces such as centrifugal forces, can contribute substantially. Secondly, the tether is assumed to be inelastic. It is represented by a straight line although the effect of sagging due to distributed gravitational loading is taken into account. Thirdly, the aerodynamic properties of the kite are assumed to be constant throughout each phase. Lastly, the atmospheric properties are assumed to be constant over time but varying with altitude. This is taken into account by assuming altitude profiles for both the wind velocity and the air density.
+## Model assumptions
+This section describes the core assumptions underlying the quasi steady model.
 
+### 1. Kites
+
+- Applies to kites with a relatively large surface-to-mass ratio, i.e. LEI kites, ram-air kites, single-skin kites.  
+- Dynamic processes occur on timescales much shorter than typical flight maneuvers or pumping cycles.  
+- Flight behavior can be approximated as transitions through quasi-steady states dominated by aerodynamic, tether, and gravitational forces.
+
+### 2. Tether 
+
+- Considers typical tether lengths during pumping operation (much larger than kite dimensions).  
+- Assumed to be inelastic and represented as a straight line.  
+- Sagging due to distributed gravitational loading is included.
+
+### 3. Aerodynamics
+
+- Kite aerodynamic properties are constant within each operational phase, and described by constant $C_L$ and $C_D$. 
+
+### 4. Atmospheric conditions
+
+- Atmospheric properties are constant over time throughout each phase but vary with altitude.  
+- Altitude profiles of wind velocity and air density are used.
+
+---
 ## Environmental modeling
 The environmental conditions are assumed constant over time throughout each phase of the pumping cycle, i.e. different wind conditions can be used within each cycle, but not within a phase. To represent the change over altitude, a logarithmic profile is often used in literature:
 
