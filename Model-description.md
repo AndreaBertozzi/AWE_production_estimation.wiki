@@ -1,3 +1,5 @@
+
+***
 The following sections describe the main aspects of the quasi steady model implemented in this software, in terms of underlying hypothesis, environmental modeling, kite, kite control unit (KCU), and ground station representation, and pumping cycle parameters. 
 
 ## Model hypothesis
@@ -37,3 +39,12 @@ Once the reeling out phase is concluded, the kite is flown towards null azimuth 
 ## Reel-in to reel-out transition (RIRO) phase 
 
 Once such minimum length is reached, the RIRO transition can start. The course angle is set to 0, and the kite flies towards the ground, with the aim to reduce the elevation angle to $\theta_{avg}$ and start a new pumping cycle. During this phase, the tether length is further reduced, even if operating at a significantly lower reeling-in speed. For this phase, the only input required is the averaged tether reeling out speed, as the target final tether length is set automatically as the minimal tether length of the traction phase. 
+***
+
+***
+
+***
+
+***
+
+***
