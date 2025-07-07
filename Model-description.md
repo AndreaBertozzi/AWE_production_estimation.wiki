@@ -12,8 +12,7 @@ $v_w = v_{w, ref} \frac{\ln(z/z_0)}{\ln(z_{ref}/z_0)}$,
 
 where  is the measured wind speed at a certain altitude , and  is the atmospheric roughness length. While the two first parameters are easily measured at just one point, the roughness length is often set as 0.02 < $z_0$ < 0.07, impacting the shape of the profile.
 
-
-Sensitivity of the logarithmic wind model to change in atmospheric roughness for four different windspeeds
+![Sensitivity of the logarithmic wind model to change in atmospheric roughness for four different windspeeds](https://github.com/user-attachments/assets/3a608be2-6453-40d8-8ebf-6f2cf93310b3)
 
 ## Kite, KCU, and ground station representation
 
