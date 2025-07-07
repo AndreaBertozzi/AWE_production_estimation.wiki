@@ -1,5 +1,3 @@
-# Model description
-
 The following sections describe the main aspects of the quasi steady model implemented in this software, in terms of underlying hypothesis, environmental modeling, kite, kite control unit (KCU), and ground station representation, and pumping cycle parameters. 
 
 ## Model hypothesis
