@@ -26,13 +26,44 @@ This section describes the core assumptions underlying the quasi steady model.
 
 ---
 ## Environmental modeling
-The environmental conditions are assumed constant over time throughout each phase of the pumping cycle, i.e. different wind conditions can be used within each cycle, but not within a phase. To represent the change over altitude, a logarithmic profile is often used in literature:
+The environmental conditions are assumed constant over time throughout each phase of the pumping cycle, i.e. different wind conditions can be used within each cycle, but not within a phase. To represent the change over altitude, three different models are implemented in the software, in the the `qsm.py` module:
+```python
+import qsm
+```
 
-$v_w = v_{w, ref} \frac{\ln(z/z_0)}{\ln(z_{ref}/z_0)}$,
+### 1. Logarithmic profile
+The wind speed at a given altitude $z$ is calculated as:
+$v_w(z) = v_{w, ref} \frac{\ln(z/z_0)}{\ln(z_{ref}/z_0)}$,
+where $v_{w, ref}$ is the measured wind speed at a certain altitude $z_{ref}$, and $z_0$ is the atmospheric roughness length. 
 
-where  is the measured wind speed at a certain altitude , and  is the atmospheric roughness length. While the two first parameters are easily measured at just one point, the roughness length is often set as 0.02 < $z_0$ < 0.07, impacting the shape of the profile.
+```python 
+env = LogProfile()
+env.set_reference_height(z_ref)
+env.set_reference_wind_speed(v_w_ref)
+env.set_roughness_length(z_0)
+```
 
-![Sensitivity of the logarithmic wind model to change in atmospheric roughness for four different windspeeds](https://github.com/user-attachments/assets/3a608be2-6453-40d8-8ebf-6f2cf93310b3)
+### 2. 1D table normalized wind profile
+The wind speed at a given altitude $z$ is computed by interpolating from a one-dimensional lookup table of normalized wind speeds defined over altitude. The result of this interpolation is then scaled by the reference wind speed $v_{w, ref}$ at a known reference altitude $z_{ref}$' 
+
+```python
+env = NormalisedWindTable1D()
+env.heights = [...]
+env.normalised_wind_speeds = [...]
+env.set_reference_height()
+env.set_reference_wind_speed()
+```
+
+### 3. 2D table wind profile
+Two-dimensional wind profile using tabulated wind speeds in both the x- and y-directions of the ground reference frame (GRF). Wind speeds are defined at discrete altitudes and linearly interpolated to obtain continuous wind components across height. The total wind vector at a given height is then reconstructed from these components. 
+
+```python 
+env = WindTable2D()
+env.height_table = [10, 25, 35, 50., 75., 100., 150., 200., 300., 400., 500.]
+env.wind_speed_x_table = [4, 5.5, 6, 6.51, 7.33, 7.99, 9.06, 9.91, 11.06, 11.60, 11.70]
+env.wind_speed_y_table = [0.16, 0.28, 0.30, 0.28, 0.16, 0., -0.39, -0.85, -1.94, -3.06, -4.04]
+```
+![wind_profiles](https://github.com/user-attachments/assets/e2265b3e-c9c5-4fa0-996b-7c5038e646b5)
 
 ## Kite, KCU, and ground station representation
 The modeling framework adopts a rather simple yet effective representation of the overall system components. The kite-KCU subsystem is characterised as a point mass; however, it is worth reminding that the mass only affects the model through the computed weight force, as the inertia forces are not included in the quasi steady approach. The aerodynamics of the kite are modeled for the two states, one powered (for reeling out), and one depowered (for reeling in), accounting for the projected area of the wing and the lift and drag coefficient for each state. The tether is considered straight and inelastic, so that the point to point distance between kite and ground station are coincident in the model. The weight and drag forces on the tether are lumped to the point mass kite when solving the quasi-steady state at each timestep. The ground station only features limits to reeling speed and forces.  
