@@ -33,7 +33,9 @@ import qsm
 
 ### 1. Logarithmic profile
 The wind speed at a given altitude $z$ is calculated as:
+
 $v_w(z) = v_{w, ref} \frac{\ln(z/z_0)}{\ln(z_{ref}/z_0)}$,
+
 where $v_{w, ref}$ is the measured wind speed at a certain altitude $z_{ref}$, and $z_0$ is the atmospheric roughness length. 
 
 ```python 
