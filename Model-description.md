@@ -9,11 +9,19 @@ This section describes the core assumptions underlying the quasi steady model.
 - Dynamic processes occur on timescales much shorter than typical flight maneuvers or pumping cycles.  
 - Flight behavior can be approximated as transitions through quasi-steady states dominated by aerodynamic, tether, and gravitational forces.
 
+![lei_and_ram_air](https://github.com/user-attachments/assets/07ae32eb-d4c7-4faa-915f-01a1851f2c15)
+
+*A LEI kite and a ram air kite.* Adapted from: Cheubini et al., 2015. Airborne Wind Energy Systems: A review of the technologies. *Sustainable Energy Reviews.*
+
 ### 2. Tether 
 
 - Considers typical tether lengths during pumping operation (much larger than kite dimensions).  
 - Assumed to be inelastic and represented as a straight line.  
 - Sagging due to distributed gravitational loading is included.
+
+![tether_modeling](https://github.com/user-attachments/assets/7cb6a0b2-7b0f-4241-941f-0929d9bbffda)
+
+*Steady force equilibrium on the kite K in the $\phi = c,\ c \in \mathcal{R}$ plane showing the original force triangle, $F_t F_a m g$, and the triangle resulting from the lumped approach $F_t^* F_a F_g^*$*. Adapted from: van der Vlugt et al. 2018. Quasi-steady model of a pumping kite power system. *Renewable Energy.*
 
 ### 3. Aerodynamics
 
