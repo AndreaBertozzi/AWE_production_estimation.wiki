@@ -50,8 +50,8 @@ The wind speed at a given altitude $z$ is computed by interpolating from a one-d
 
 ```python
 env = NormalisedWindTable1D()
-env.heights = [...]
-env.normalised_wind_speeds = [...]
+env.heights = [10.0, 31.0, 53.9, 79.0, 106.5, 136.6, 169.5, 205.4, 244.7, 287.5, 334.2, 385.1, 440.6, 500.]
+env.normalised_wind_speeds = [0.88, 0.94, 0.97, 0.99, 1.0, 1.01, 1.02, 1.03, 1.03, 1.04, 1.04, 1.05, 1.05, 1.06]
 env.set_reference_height()
 env.set_reference_wind_speed()
 ```
