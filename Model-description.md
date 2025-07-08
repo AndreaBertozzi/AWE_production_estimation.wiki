@@ -65,7 +65,9 @@ env.height_table = [10, 25, 35, 50., 75., 100., 150., 200., 300., 400., 500.]
 env.wind_speed_x_table = [4, 5.5, 6, 6.51, 7.33, 7.99, 9.06, 9.91, 11.06, 11.60, 11.70]
 env.wind_speed_y_table = [0.16, 0.28, 0.30, 0.28, 0.16, 0., -0.39, -0.85, -1.94, -3.06, -4.04]
 ```
-![wind_profiles](https://github.com/user-attachments/assets/e2265b3e-c9c5-4fa0-996b-7c5038e646b5)
+
+
+![wind_profiles](https://github.com/user-attachments/assets/581c2701-84a7-4699-9b48-4a21f7672a6a "The three different models for the wind profiles implemented in the software)
 
 ## Kite, KCU, and ground station representation
 The modeling framework adopts a rather simple yet effective representation of the overall system components. The kite-KCU subsystem is characterised as a point mass; however, it is worth reminding that the mass only affects the model through the computed weight force, as the inertia forces are not included in the quasi steady approach. The aerodynamics of the kite are modeled for the two states, one powered (for reeling out), and one depowered (for reeling in), accounting for the projected area of the wing and the lift and drag coefficient for each state. The tether is considered straight and inelastic, so that the point to point distance between kite and ground station are coincident in the model. The weight and drag forces on the tether are lumped to the point mass kite when solving the quasi-steady state at each timestep. The ground station only features limits to reeling speed and forces.  
