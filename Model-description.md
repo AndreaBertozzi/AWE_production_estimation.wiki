@@ -21,7 +21,7 @@ This section describes the core assumptions underlying the quasi steady model.
 
 ![tether_modeling](https://github.com/user-attachments/assets/7cb6a0b2-7b0f-4241-941f-0929d9bbffda)
 
-*Steady force equilibrium on the kite K in the $\phi = c,\ c \in \mathcal{R}$ plane showing the original force triangle, $F_t F_a m g$, and the triangle resulting from the lumped approach $F_t^* F_a F_g^*$*. Adapted from: van der Vlugt et al. 2018. Quasi-steady model of a pumping kite power system. *Renewable Energy.*
+*Steady force equilibrium on the kite* K *in the* $\phi = c,\ c \in \mathcal{R}$ *plane showing the original force triangle,* $F_t F_a m g$ *, and the triangle resulting from the lumped approach* $F_t^* F_a F_g^*$. Adapted from: van der Vlugt et al. 2018. Quasi-steady model of a pumping kite power system. *Renewable Energy.*
 
 ### 3. Aerodynamics
 
